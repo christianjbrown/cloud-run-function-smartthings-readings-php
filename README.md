@@ -3,8 +3,10 @@
 A tiny Google Cloud Run function that catches temperature and humidity readings from your SmartThings
 sensors and files them away in MySQL. No SmartThings cloud API, no polling, no monthly bill.
 
-Here's the trick: custom Edge drivers on the SmartThings hub send every reading to a little receiver on
-your home network (a Raspberry Pi, say). Every few minutes the receiver bundles up whatever's new and
+Here's the trick: custom Edge drivers on the SmartThings hub
+([smartthings-edge-climate-drivers](https://github.com/christianjbrown/smartthings-edge-climate-drivers))
+send every reading to a little receiver on your home network
+([smartthings-relay](https://github.com/christianjbrown/smartthings-relay), on a Raspberry Pi, say). Every few minutes the receiver bundles up whatever's new and
 POSTs it here. This function then:
 
 - keeps each sensor's **latest** temperature and humidity, with when it was reported, in
@@ -12,7 +14,7 @@ POSTs it here. This function then:
 - adds a row to the house's climate history in `smartthings_climate`: the average across every sensor
   that has reported recently.
 
-Something else (like a climate function behind your website) reads those tables. This one only writes. ✍️
+Something else (like [the function behind a smart home page](https://github.com/christianjbrown/cloud-run-function-smart-home-go)) reads those tables. This one only writes. ✍️
 
 ## What it expects 📬
 
@@ -71,6 +73,7 @@ Merging to `main` deploys through `.github/workflows/deploy.yml` once CI passes,
 Federation. The repo needs the Actions variables `GCP_PROJECT_ID`, `GCP_WIF_POOL`, `GCP_WIF_PROVIDER`,
 `GCP_SERVICE_ACCOUNT` and `GCP_CLOUD_FUNCTION_ENDPOINT`, plus the `SMARTTHINGS_READINGS_AUTH` secret
 for the smoke test. Secret Manager needs `SMARTTHINGS_DATABASE_DSN` and `SMARTTHINGS_READINGS_AUTH`.
+Without `GCP_PROJECT_ID` the deploy skips itself, so a fork's CI stays green.
 
 The deploy action leaves the Cloud SQL attachment alone, so after the very first deploy, attach your
 instance once by hand and every later revision keeps it:
