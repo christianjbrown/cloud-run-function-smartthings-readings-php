@@ -1,0 +1,9 @@
+includes:
+    - vendor/christianjbrown/code-quality-scripts/config/phpstan.neon
+
+parameters:
+    tmpDir: .phpstan.cache
+    paths:
+        - index.php
+        - src
+        - tests

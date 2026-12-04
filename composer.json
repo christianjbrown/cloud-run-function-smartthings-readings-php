@@ -1,0 +1,89 @@
+{
+    "name": "christianjbrown/cloud-run-function-smartthings-readings",
+    "description": "A PHP 8.5+ Google Cloud Run function that stores SmartThings sensor readings forwarded from the hub, keeping each sensor's latest reading and the house's climate history.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": [
+        "google-cloud",
+        "cloud-run",
+        "cloud-functions",
+        "serverless",
+        "smartthings",
+        "iot",
+        "climate"
+    ],
+    "authors": [
+        {
+            "name": "Christian Brown"
+        }
+    ],
+    "require": {
+        "php": "^8.5",
+        "christianjbrown/christianbrown-database-orm": "dev-main",
+        "christianjbrown/cloud-run-function-lib": "^2.0",
+        "christianjbrown/user-friendly-exception": "^1.0",
+        "google/cloud-functions-framework": "^1.1",
+        "psr/clock": "^1.0",
+        "symfony/clock": "^8.1"
+    },
+    "require-dev": {
+        "christianjbrown/code-quality-scripts": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ChristianBrown\\SmartThingsReadings\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ChristianBrown\\SmartThingsReadings\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "clear && (export $(grep -v '^#' .local.env | xargs) && FUNCTION_SOURCE=index.php FUNCTION_TARGET=run FUNCTION_SIGNATURE_TYPE=http php -d error_reporting=\"E_ALL & ~E_DEPRECATED\" -S localhost:${PORT:-8080} ./bin/router.php)"
+        ],
+        "test": [
+            "clear && XDEBUG_MODE=coverage php -d memory_limit=-1 ./bin/phpunit && open ./.phpunit.cache/code-coverage-html/index.html"
+        ],
+        "ci": [
+            "./bin/php-cs ./src ./tests",
+            "./bin/phpstan analyse --no-progress",
+            "XDEBUG_MODE=coverage php -d memory_limit=-1 ./bin/phpunit --coverage-text=.phpunit.cache/coverage.txt",
+            "./bin/php-coverage-check .phpunit.cache/coverage.txt"
+        ],
+        "stan": [
+            "clear && ./bin/phpstan analyse"
+        ],
+        "check-style": [
+            "clear && ./bin/php-cs ./src ./tests"
+        ],
+        "check-style-diff": [
+            "clear && ./bin/php-cs-diff"
+        ],
+        "fix-style": [
+            "clear && ./bin/php-cs-fix ./src ./tests"
+        ],
+        "fix-style-diff": [
+            "clear && ./bin/php-cs-fix-diff"
+        ]
+    },
+    "config": {
+        "bin-dir": "bin",
+        "platform": {
+            "php": "8.5.0"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "repositories": [
+        {
+            "type": "github",
+            "url": "git@github.com:christianjbrown/christianbrown-database-orm-php.git"
+        }
+    ]
+}
