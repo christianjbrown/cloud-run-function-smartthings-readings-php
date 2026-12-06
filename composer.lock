@@ -148,21 +148,21 @@
         },
         {
             "name": "christianjbrown/cloud-run-function-lib",
-            "version": "v2.0.1",
+            "version": "v2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/christianjbrown/cloud-run-function-lib-php.git",
-                "reference": "12020750fa85109b82c03a7bd33c5a621ba09f7c"
+                "reference": "cb529e6c93b9f8f7412c77d15f4f6da0bed2c2fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/cloud-run-function-lib-php/zipball/12020750fa85109b82c03a7bd33c5a621ba09f7c",
-                "reference": "12020750fa85109b82c03a7bd33c5a621ba09f7c",
+                "url": "https://api.github.com/repos/christianjbrown/cloud-run-function-lib-php/zipball/cb529e6c93b9f8f7412c77d15f4f6da0bed2c2fc",
+                "reference": "cb529e6c93b9f8f7412c77d15f4f6da0bed2c2fc",
                 "shasum": ""
             },
             "require": {
                 "christianjbrown/user-friendly-exception": "^1.0",
-                "guzzlehttp/guzzle": "^7.15",
+                "guzzlehttp/guzzle": "^7.15 || ^8.0",
                 "php": "^8.5",
                 "psr/clock": "^1.0",
                 "symfony/clock": "^8.0"
@@ -172,7 +172,7 @@
                 "opis/json-schema": "^2.4",
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "^13.0",
-                "zircote/swagger-php": "^6.4"
+                "zircote/swagger-php": "^7.0"
             },
             "type": "library",
             "autoload": {
@@ -199,10 +199,10 @@
                 "serverless"
             ],
             "support": {
-                "source": "https://github.com/christianjbrown/cloud-run-function-lib-php/tree/v2.0.1"
+                "source": "https://github.com/christianjbrown/cloud-run-function-lib-php/tree/v2.0.2"
             },
-            "time": "2026-10-01T11:29:59+00:00",
-            "published-time": "2026-10-01T11:31:09+00:00"
+            "time": "2026-12-05T18:45:38+00:00",
+            "published-time": "2026-12-05T18:45:50+00:00"
         },
         {
             "name": "christianjbrown/key-value-store",
